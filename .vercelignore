@@ -1,0 +1,11 @@
+.venv/
+preview/*.gguf
+preview/*.bin
+preview/*.onnx
+preview/*.zip
+preview/vosk-*/
+preview/libs/
+preview/__pycache__/
+*.env*
+preview/vocab.json
+preview/*.partial

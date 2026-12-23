@@ -1,0 +1,1 @@
+if(parent===window)location.replace('./demo.html');else if(new URLSearchParams(location.search).has('shared'))import('./live.js');else document.body.textContent='Use mountAvatar with a chatbot ZIP.'

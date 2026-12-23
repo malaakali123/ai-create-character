@@ -1,0 +1,15 @@
+﻿Test image label,Mode,Face fit,Shoulder placement,Review action,Background,ZIP bytes,Local validator
+Momo,Fresh scan,28 landmarks,Estimated,Compare eyelid edges,Included,3486693,Pass
+Leo,Fresh scan,28 landmarks,Estimated,Compare eyelid edges,Included,2681835,Pass
+Yuzu,Fresh scan,28 landmarks,Estimated,Compare eyelid edges,Included,3784943,Pass
+Roselle,Fresh scan,28 landmarks,Estimated,Compare eyelid edges,Included,3723901,Pass
+Mini,Fresh scan,28 landmarks,Estimated,Compare eyelid edges,Included,3702504,Pass
+Koharu,Fresh scan,28 landmarks,Pose landmarks,Compare eyelid edges,Included,3776466,Pass
+Iris,Fresh scan,28 landmarks,Pose landmarks,Check small face,Included,1983592,Pass
+Chibi,Fresh scan,28 landmarks,Estimated,Compare eyelid edges,Included,3866506,Pass
+Tea,Fresh scan,28 landmarks,Estimated,Compare eyelid edges,Included,3752386,Pass
+Night,Fresh scan,28 landmarks,Pose landmarks,Check small face,Included,2230046,Pass
+Jade,Fresh scan,28 landmarks,Pose landmarks,Compare eyelid edges,Included,2902112,Pass
+Rose,Fresh scan,28 landmarks,Pose landmarks,Check small face,Included,2941113,Pass
+Closed,Fresh scan,Manual placement needed,Estimated,Use open eyes and relaxed lips,Not assessed,,Excluded from successful scans
+Blank transparent PNG,Smart fit,Rejected,N/A,Upload visible portrait,N/A,,N/A

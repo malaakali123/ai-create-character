@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tsukinagi · Chat controls</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16131e;color:#f6f0ff;font:14px system-ui;display:grid;grid-template-columns:minmax(340px,42%) 1fr;align-items:center;min-height:100dvh}
+section{padding:clamp(20px,4vw,60px);max-width:650px}small{letter-spacing:.16em;color:#d8befb}h1{font:36px Georgia;margin:12px 0}p{color:#c7bcd5;line-height:1.55}
+iframe{width:100%;height:100dvh;border:0;background:radial-gradient(ellipse at 50% 38%,#795575,#231c35)}
+button,textarea,select{font:inherit;color:inherit;background:#30283e;border:1px solid #514264;border-radius:10px;padding:10px}
+textarea,select{width:100%;margin:7px 0 14px}textarea{resize:vertical}button{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#d6bcfa;background:#514160}
+#reply{background:#d8befa;color:#21182f;font-weight:600}
+div{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}output{color:#99edca}
+@media(max-width:760px){body{display:flex;flex-direction:column-reverse}iframe{height:46dvh}section{width:100%}}
+</style></head><body>
+<section><small>TSUKINAGI / CHAT CONTROLS</small><h1>Try a reply</h1>
+<p>Test the character with a sample recording or choose your own voice file. Text guides the expression only.</p>
+<label>Assistant reply<textarea id="words" rows="2">Hahaha, that was funny! 😂</textarea></label>
+<label>Mood<select id="mood"><option value="">Estimate from reply</option></select></label>
+<div><button id="reply">Preview reply</button><button id="file">Choose audio</button><input type="file" accept="audio/*" id="upload" hidden><button id="stop">Stop audio</button></div>
+<div id="quick"></div><div><button id="loop">Play all moves</button><button id="pause">Stop moves</button><button id="blink">Blink</button></div>
+<output>Loading…</output><audio preload="metadata"></audio></section>
+<iframe src="./index.html" title="Character"></iframe>
+<script type="module">
+import {connectChat} from './audio-bridge.js'
+import {expressions} from './performance.js'
+const $=id=>document.getElementById(id)
+const audio=document.querySelector('audio'),status=document.querySelector('output')
+const avatar=connectChat(document.querySelector('iframe'),$('words'))
+for(const name of Object.keys(expressions)) $('mood').add(new Option(name,name))
+for(const emotion of ['Laughing','Thinking','Angry','Shy']){
+  const b=document.createElement('button')
+  b.textContent=emotion
+  b.onclick=()=>status.value=avatar.reply({emotion})
+  $('quick').append(b)
+}
+let local
+$('upload').onchange=()=>{
+  const file=$('upload').files[0]
+  if(!file)return
+  if(local)URL.revokeObjectURL(local)
+  audio.src=local=URL.createObjectURL(file)
+  status.value=file.name
+}
+$('file').onclick=()=>$('upload').click()
+$('stop').onclick=()=>{audio.pause();avatar.detachVoice();status.value='Audio stopped'}
+$('loop').onclick=()=>{ $('stop').click();avatar.setAllMoves(true);status.value='Loop started' }
+$('pause').onclick=()=>{avatar.setAllMoves(false);status.value='Loop stopped'}
+$('blink').onclick=()=>avatar.blink()
+$('reply').onclick=async()=>{
+  const mood=avatar.reply({text:$('words').value,emotion:$('mood').value})
+  status.value=mood
+  if(!audio.src){status.value+=' · Choose audio to test lip-sync';return}
+  audio.currentTime=0
+  try{await Promise.all([avatar.attachAudio(audio),audio.play()])}catch(e){status.value=e.message}
+}
+const data=await fetch('./character.json').then(r=>r.json())
+if(data.voice&&!local)audio.src=data.voice
+status.value=data.name+' · Ready'
+</script></body></html>

@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Python virtual environments & cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+*.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Build & output
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Preview models, binaries & generated assets
+preview/*.gguf
+preview/*.bin
+preview/*.onnx
+preview/*.zip
+preview/vosk-*/
+preview/libs/
+preview/__pycache__/
+preview/vocab.json
+preview/*.partial
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

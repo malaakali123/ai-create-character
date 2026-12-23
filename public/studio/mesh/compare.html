@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Koharu · Motion comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14101e;color:white;font:16px system-ui;text-align:center}h1{font:32px Georgia}main{display:grid;grid-template-columns:1fr 1fr;max-width:1350px;margin:auto;gap:12px;padding:12px}section{position:relative;height:min(62vh,49vw);background:linear-gradient(#190d2990,#25103960),url(room.webp) center/cover;border-radius:22px;overflow:hidden}iframe,canvas,div{width:100%;height:100%;border:none}b{position:absolute;top:10px;left:10px;background:#1c142bd9;padding:6px 12px;border-radius:11px;pointer-events:none}button,a{display:inline-block;color:#f7ebff;background:#30263f;border:1px solid #57436b;border-radius:12px;padding:12px;margin:4px;cursor:pointer;text-decoration:none;font:inherit}button:hover,a:hover{background:#543970}p{color:#cabbd7}@media(max-width:650px){main{grid-template-columns:1fr}section{height:32vh}h1{font-size:22px}button,a{padding:7px}}
+</style><h1>Koharu · Motion comparison</h1><main><section><div><canvas></canvas></div><b>Classic</b></section><section><iframe title="Mesh" src="./?embed"></iframe><b>Mesh</b></section></main>
+<a href="./">← Mesh Live</a><span></span><button id="audio">▶ Voice</button><audio src="../assets/voice.mp3"></audio><p>Same illustration and audio. Move over each character to test its gaze.</p>
+<script type="module">
+import {mountAvatar} from '../runtime.js'
+import {connectChat} from '../audio-bridge.js'
+import {createVoiceMeter} from '../motion.js'
+const q=s=>document.querySelector(s),frame=q('iframe'),mesh=connectChat(frame),classic=mountAvatar(q('canvas'),q('div')),audio=q('audio')
+await classic.setCharacter({id:'chibi',image:'../assets/chibi.png',fullBody:true,points:[[640/1254,540/1254],[844/1254,486/1254],[766/1254,594/1254]],mouthScale:.46,eyeScale:1.32,lipCurve:-.2})
+for(const name of ['Blink','Happy','Shy','Thinking','Laughing','Angry','Neutral']){
+ const b=document.createElement('button');b.textContent=name;q('span').append(b)
+ b.onclick=()=>{for(const actor of [classic,mesh])name==='Blink'?actor.blink():actor.react(name,3500)}
+}
+const meter=createVoiceMeter(audio,(level,round,spread)=>{classic.setLevel(level,round,spread);frame.contentWindow.postMessage({channel:'tsukinagi-koharu-v1',type:'voice',level,round,spread},location.origin)})
+q('#audio').onclick=()=>audio.paused?meter.play():audio.pause()
+audio.onplay=()=>q('#audio').textContent='Ⅱ Pause'
+audio.onpause=()=>q('#audio').textContent='▶ Voice'
+</script></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Motion tests · Tsukinagi</title>
+<style>
+@font-face{font-family:dm;src:url(companion/sans.ttf)}@font-face{font-family:dm;src:url(companion/bold.ttf);font-weight:bold}@font-face{font-family:g;src:url(companion/display.ttf)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#2b2039,transparent 55%),#121018;color:#faf3ff;font:15px dm,system-ui}header,main{max-width:1370px;margin:auto;padding:0 4vw}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:85px}header a:first-child{font:29px g,Georgia}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:26px;padding-bottom:22px}
+section,aside{border-radius:24px;overflow:hidden;border:1px solid #453a52;background:#1e1927}section{position:relative;min-height:580px}aside{padding:26px}#screen{position:absolute;inset:0;background:linear-gradient(#282032,#13101c)}#overlay{position:absolute;top:16px;left:16px;border-radius:30px;padding:8px 16px;font-size:13px;background:#171225d9;pointer-events:none}#overlay:before{content:'●';margin-right:8px;color:#f2c078}#overlay.live:before{color:#91f3b6}
+h1{font:48px/1 g,serif;margin:5px 0 12px}p,small{color:#c1b6ce;line-height:1.5}p{margin:12px 0 18px}h2{font-size:13px;font-weight:normal;margin:18px 0 10px;color:#d2c4e4}
+.accent{font:bold 11px dm;letter-spacing:2.3px;color:#d4aff9}button,.btn{cursor:pointer;border-radius:11px;border:1px solid #50445c;padding:11px 6px;background:#2c2439;color:inherit;font:14px dm;text-align:center}button:hover,.btn:hover,button[aria-pressed=true]{background:#523e6f;border-color:#a787d2}button:disabled,fieldset:disabled{opacity:.55;cursor:wait}.primary{background:#d3b2ff;color:#241338;padding:12px 17px;font-weight:bold}.primary:hover{background:#e4cbff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}fieldset{border:0;padding:0;min-width:0;margin:0}.row>*{flex:auto}hr{border:0;border-top:1px solid #40334d;margin:19px 0}#zip{display:block;margin:11px 0}#picks{grid-template-columns:repeat(2,1fr)}#picks button{display:flex;align-items:center;gap:10px;padding:5px 10px}#picks img{height:42px;width:42px;object-fit:cover;object-position:50% 25%;border-radius:9px;background:#4a3755}
+@media(max-width:850px){main{display:block}section{position:sticky;z-index:2;top:0;height:46svh;min-height:210px;margin-bottom:14px;box-shadow:0 8px 22px #14101ed1}aside{padding:18px}header{height:70px}header a:first-child{font-size:23px}.primary{padding:12px}h1{font-size:39px}}
+</style></head><body>
+<header><a href="./">☾　Tsukinagi</a><a class="btn primary" href="create.html?scan=fresh">＋ Upload your PNG</a></header>
+<main><section><div id="screen"></div><div id="overlay" role="status">Opening character…</div></section>
+<aside><div class="accent">MOTION TESTS　/　FRESH SCAN</div><h1 id="title">Momo</h1>
+<p>Each PNG was fitted from scratch, with saved presets off. Move your cursor to test the gaze.</p>
+<div id="picks" class="grid"></div>
+<fieldset id="actions" disabled><h2>Test an expression</h2><div id="moves" class="grid"></div>
+<h2>Playback</h2><div class="grid"><button id="voice">▷ Voice</button><button id="all">All moves</button><button id="stop">Stop</button></div>
+<div class="row" style="margin-top:9px"><button id="zoom">Face zoom</button><button id="follow" aria-pressed="true">Follow on</button><button id="room">Hide room</button></div></fieldset>
+<hr><small id="summary"></small>
+<a hidden id="zip" class="btn primary" download>Download chatbot ZIP ↓</a>
+<div class="row"><a id="again" href="create.html">Re-scan in Creator ↗</a><a href="create.html?example=roselle">Tuned Roselle ↗</a></div>
+</aside></main>
+<script type="module" src="autofit.js"></script></body></html>

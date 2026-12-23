@@ -1,0 +1,8 @@
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python==0.3.38
+onnx==1.23.2
+onnxruntime==1.32.0
+phonemizer-fork==3.3.2
+espeakng-loader==0.2.4
+vosk==0.3.45
+numpy

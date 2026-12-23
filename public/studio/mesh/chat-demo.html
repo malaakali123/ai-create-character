@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Tsukinagi · Chat integration</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 78% 50%,#492a46,#15121f 65%);color:#fcf5ff;margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:100dvh;font:16px/1.5 system-ui}main{padding:6vw}iframe{width:100%;height:92dvh;border:0}h1{font:36px Georgia}small,a{color:#d6bafa}button,textarea,select{background:#302739;color:white;border:1px solid #5f5069;border-radius:12px;padding:12px;font:inherit;margin:4px 0}button{cursor:pointer}textarea{resize:vertical;width:100%}#play{background:#d7bcff;color:#22172b}p{color:#d0c5d9}output{display:block;padding:14px 0} @media(max-width:740px){body{display:flex;flex-direction:column-reverse;justify-content:center}iframe{height:42dvh}main{padding:16px}h1{font-size:24px;margin:6px 0}}
+</style>
+<main><small>TSUKINAGI　 /　 CHAT TEST</small><h1>Koharu</h1>
+<textarea aria-label="Reply text" rows="2">Hahaha! 😂</textarea>
+<select aria-label="Emotion"><option value="">Auto mood</option></select>
+<button id="react">React</button>
+<p>Test an assistant reply. The text controls mood. Use the sample or load the matching audio from your chatbot.</p>
+<input type="file" accept="audio/*" aria-label="Voice file"><audio preload="none" src="../assets/voice.mp3"></audio>
+<br><button id="play">Play reply</button> <button id="listen">Interrupt</button> <button id="loop">All moves</button> <button id="stop">Stop moves</button>
+<output aria-live="polite">Ready</output></main>
+<iframe src="./index.html?embed" title="Koharu"></iframe>
+<script type="module">
+import {connectChat} from '../audio-bridge.js'
+const q=s=>document.querySelector(s),actor=connectChat(q('iframe')),a=q('audio'),state=q('output')
+for(const mood of ['Listening','Thinking','Laughing','Happy','Sad','Shy','Angry','Surprised','Nod','Greeting','Neutral'])q('select').add(new Option(mood))
+let url
+q('input').onchange=e=>{if(!e.target.files.length)return;if(url)URL.revokeObjectURL(url);a.src=url=URL.createObjectURL(e.target.files[0]);state.value=e.target.files[0].name}
+function reply(){state.value=actor.reply({text:q('textarea').value,emotion:q('select').value,duration:5000})}
+q('#react').onclick=reply
+q('#play').onclick=async()=>{try{await actor.attachAudio(a);a.currentTime=0;await a.play();reply()}catch(e){state.value=e.message}}
+function silence(){a.pause();actor.detachVoice();actor.setAllMoves(false)}
+q('#listen').onclick=()=>{silence();actor.react('Listening');state.value='Listening'}
+q('#loop').onclick=()=>{silence();actor.setAllMoves(true);state.value='All moves'}
+q('#stop').onclick=()=>{silence();state.value='Idle'}
+a.onended=()=>{actor.detachVoice();state.value='Ready'}
+</script></html>

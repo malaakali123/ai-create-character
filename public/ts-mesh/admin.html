@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character controls · Tsukinagi</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15131e;color:#faf6ff;font:14px/1.5 system-ui;color-scheme:dark;display:grid;grid-template-columns:minmax(340px,415px) 1fr}
+aside{height:100dvh;overflow:auto;border-right:1px solid #42364d;scrollbar-width:thin}header,section,footer{padding:18px 22px}header,footer{background:#201c2b}section{border-bottom:1px solid #393147}
+main{position:relative;height:100dvh;overflow:hidden;background:radial-gradient(#493c59,#1a1423)}
+h1{font:30px Georgia;margin:8px 0 14px;overflow-wrap:anywhere}h2,small{font:600 11px system-ui;letter-spacing:.13em;text-transform:uppercase;color:#cdb3fa}
+p,output{font-size:13px;color:#c3bacf}output{display:block;color:#9ce5d5;margin-top:10px}
+button,select,.pick{display:inline-block;font:inherit;font-size:13px;border:1px solid #55486a;border-radius:10px;background:#30283f;padding:9px 12px;cursor:pointer;color:inherit}
+button:hover,.pick:hover{background:#51405e}button:disabled{opacity:.5}.pick,.save{background:#d5b8ff;color:#27163b;font-weight:650}.pick:hover,.save:hover{background:#e9d8ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}input{accent-color:#cba3ff}label{display:flex;align-items:center;gap:6px}label:has(select){display:block;text-transform:capitalize}select{display:block;width:100%;margin:3px 0}
+details{margin:12px 0}summary{cursor:pointer;color:#dbc7ff}details label{display:grid;grid-template-columns:1fr auto;margin:12px 0}input[type=range]{grid-column:span 2;width:100%;margin:0}
+#actions{grid-template-columns:1fr}#actions .move{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}#actions label{background:#231e30;border-radius:9px;padding-left:5px}#actions button{text-align:left;flex:1;background:transparent;border:0;padding:7px 2px}footer{position:sticky;bottom:0}fieldset{border:0;padding:0;margin:0;min-width:0}
+@media(max-width:740px){body{display:flex;flex-direction:column-reverse}main{height:44dvh}aside{height:56dvh}footer{position:static}}
+</style>
+<aside><header><small>☾　Tsukinagi　 /　 Character controls</small><h1 id="name">Opening sample…</h1>
+<label class="pick">Open chatbot ZIP<input id="zip" type="file" accept=".zip" hidden></label> <button id="sample">Sample</button>
+<output id="status" role="status"></output></header>
+<fieldset disabled><section><h2>Behavior</h2><div id="switches" class="grid"></div>
+<details open><summary>Eye tracking</summary><div id="eyes"></div></details>
+<details><summary>Motion, voice & lighting</summary><div id="motion"></div></details>
+<div id="choices" class="grid"></div></section>
+<section><h2>Allowed moves</h2><p>Select a name to preview. Allow enables a reaction. Loop includes it in All moves. Auto blink and voice lip-sync have separate switches.</p>
+<div id="actions" class="grid"></div></section>
+<footer><button id="play">Play loop</button> <button id="stop">Stop</button> <button id="save" class="save">Save locally</button> <button id="download">JSON ↓</button>
+<output id="note" role="status">Saved settings apply to this ZIP on this device.</output></footer></fieldset></aside>
+<main aria-label="Character preview"></main><script type="module" src="./admin.js"></script></html>

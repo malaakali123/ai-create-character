@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Tsukinagi · Chatbot player</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:minmax(345px,40%) 1fr;background:#100e1a;color:#fbf5ff;font:15px/1.5 system-ui}
+main{padding:clamp(18px,3.5vw,55px);height:100dvh;overflow:auto;background:linear-gradient(170deg,#21192e,#11101b)}aside{height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse,#4e395f,#181021)}
+small,h2{color:#c0a8e7;letter-spacing:.14em;font-size:11px;font-weight:600;text-transform:uppercase}
+h1{font:36px Georgia;margin:12px 0}p{color:#c1b8cf;margin:8px 0 18px}h2{margin:22px 0 8px}
+button,select,label,textarea{cursor:pointer;display:inline-block;margin:3px 0;font:inherit;color:inherit;padding:9px 13px;border-radius:11px;border:1px solid #4d3d62;background:#2b223b}
+button:hover,label:hover{background:#52395e}button.primary{background:#d6baff;color:#251638}textarea{width:100%;resize:vertical;cursor:text;background:#15101f}
+output{display:block;font-size:13px;color:#c1ebdc;margin:10px 0}input{accent-color:#bb8ffb}fieldset{padding:0;border:none;margin:0;min-width:0}
+@media(max-width:760px){body{display:flex;flex-direction:column-reverse}main{height:49dvh}aside{height:51dvh}}
+</style>
+<main><small>☾　Tsukinagi　 /　 Chatbot player</small><h1 id="name">Loading character…</h1><p>Move your cursor over the chat or the portrait. Drag to pan. Scroll or pinch to zoom.</p>
+<label>Open chatbot ZIP<input id="zip" type="file" accept=".zip" hidden></label>
+<output id="status" role="status">Preparing the shared player…</output>
+<fieldset disabled>
+<h2>Assistant reply</h2>
+<textarea rows="2" aria-label="Reply text">Hahaha! That made my day 😂</textarea>
+<button id="reply">React to text</button> <button class="primary" id="speak">Play voice</button> <label>Audio file<input id="voice" type="file" accept="audio/*" hidden></label> <button id="stop">Interrupt</button>
+<audio src="../assets/voice.mp3" preload="none"></audio>
+<h2>Performance</h2>
+<button id="all">All moves</button> <button id="idle">Stop moves</button>
+<div id="actions"></div>
+<h2>Room & motion</h2>
+<select id="scene" aria-label="Scene"><option>Twilight</option><option>Afternoon</option><option>Evening</option><option>Night</option><option>Transparent</option></select>
+<select id="weather" aria-label="Weather"><option>Stars</option><option>Snow</option><option>Rain</option><option>Off</option></select>
+<div><label><input id="follow" type="checkbox" checked> Follow</label> <label><input id="tap" type="checkbox"> Tap to loop</label>
+<button id="zoom">1.5×</button> <button id="fit">Fit</button></div>
+</fieldset></main><aside></aside>
+<script type="module">
+import {mountAvatar} from './universal.js'
+const q=s=>document.querySelector(s),audio=q('audio'),show=s=>q('output').textContent=s
+let actor,local
+async function load(character){
+ q('fieldset').disabled=true;q('#zip').disabled=true
+ try{
+  const next=await mountAvatar(q('aside'),{character,input:q('textarea')})
+  actor?.destroy();actor=next
+  q('h1').textContent=actor.name;show('Ready · '+actor.name)
+  const cfg=actor.settings
+  q('#follow').checked=cfg.follow;q('#tap').checked=cfg.tapLoop
+  q('#scene').value=({Morning:'Afternoon',Sunset:'Evening',Midnight:'Night',Clear:'Transparent'})[cfg.scene]||cfg.scene
+  q('#scene').disabled=!cfg.hasRoom;q('#weather').value=cfg.weather
+ }catch(e){show(e.message)}finally{q('#zip').disabled=false;q('fieldset').disabled=!actor}
+}
+q('#zip').onchange=e=>{const f=e.target.files[0];if(f){audio.pause();show('Checking ZIP…');load(f)}e.target.value=''}
+q('#voice').onchange=e=>{const f=e.target.files[0];if(f){if(local)URL.revokeObjectURL(local);audio.src=local=URL.createObjectURL(f);show(f.name)}}
+const reply=()=>show(actor.reply({text:q('textarea').value,duration:4500}))
+q('#reply').onclick=reply
+q('#speak').onclick=async()=>{try{audio.currentTime=0;reply();await actor.speak(audio)}catch(e){show(e.message)}}
+q('#stop').onclick=()=>{audio.pause();actor.detachVoice();actor.setMood('Listening');show('Listening')}
+audio.onended=()=>{actor?.detachVoice();show('Ready')}
+q('#all').onclick=()=>{audio.pause();actor.detachVoice();actor.playAllMoves();show('All moves')}
+q('#idle').onclick=()=>{actor.stopAllMoves();show('Idle')}
+for(const move of ['Blink','Nod','Head tilt','Hop','Shy','Thinking','Laughing','Angry','Wink','Ear flick']){
+ const b=document.createElement('button');b.textContent=move;b.onclick=()=>show(actor.play(move));q('#actions').append(b,' ')
+}
+q('#scene').onchange=e=>actor.setBackground(e.target.value)
+q('#weather').onchange=e=>actor.setWeather(e.target.value)
+q('#follow').onchange=e=>actor.followMouse(e.target.checked)
+q('#tap').onchange=e=>actor.setMotion({tapLoop:e.target.checked})
+q('#zoom').onclick=()=>actor.setZoom(1.5)
+q('#fit').onclick=()=>actor.setZoom(1)
+await load('/ts-mesh/sample.zip')
+</script></html>

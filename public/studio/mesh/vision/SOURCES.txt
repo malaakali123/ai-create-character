@@ -1,0 +1,20 @@
+Editor-only local inference. No hosted model, API key or upload is required.
+
+landmarks.onnx: converted from hysts/anime-face-detector-hrnetv2 model.safetensors
+https://huggingface.co/hysts/anime-face-detector-hrnetv2
+https://github.com/hysts/anime-face-detector
+HRNetV2, 28 heatmaps. Exported to ONNX opset 17 with per-output-channel
+signed 8-bit convolution weights and DequantizeLinear. See HRNet-LICENSE.txt.
+
+lbp.json: converted from nagadomi/lbpcascade_animeface
+https://github.com/nagadomi/lbpcascade_animeface
+Flattened weak classifier rectangles, masks and thresholds. See LBP-LICENSE.txt.
+
+ort*.mjs and *.wasm: onnxruntime-web 1.21.0, WASM execution provider
+https://github.com/microsoft/onnxruntime/tree/v1.21.0
+See ORT-LICENSE.txt. Our worker runs one thread.
+1976a663837c5e10121ee5b4b7e9329958cce499bd30dd33911afe03add8ec33  vision/landmarks.onnx
+d8b0dc642c229af862a9e0cda775463bba48df8a031959bdf2695509d855e32c  vision/lbp.json
+e9ba2350c370278fc90108f1514fb9ce6a4051341ab977b5b0dca7eca9e78dfa  vision/ort-wasm-simd-threaded.mjs
+06b3f98e5aa2fffec1e3ac57a48bf1073828c6624e14d210750bc596c2e35d65  vision/ort-wasm-simd-threaded.wasm
+5118f6b62b123b74a7af80dccd6dc96d3651a39d02b37edfc0d9831982f1f898  vision/ort.wasm.min.mjs

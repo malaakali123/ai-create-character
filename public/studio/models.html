@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Lab · Tsukinagi</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+<style>
+.lab{display:grid;grid-template-columns:1fr 300px;min-height:calc(100dvh - 65px)}
+model-viewer{width:100%;height:calc(100dvh - 65px);background:radial-gradient(ellipse at center,#58456b,#1a1721 72%)}
+.lab aside{padding:22px}.lab input{max-width:100%}.lab .group{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.lab{grid-template-columns:1fr}model-viewer{height:56svh}}
+</style>
+<script type="module" src="models.js"></script></head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="moon"></span><b>Tsukinagi</b><span>3D Lab</span></a><a class="secondary" href="./">← Studio</a></header>
+<main class="lab">
+<model-viewer src="assets/robot.glb" alt="3D character" camera-controls autoplay shadow-intensity="1" interaction-prompt="none"></model-viewer>
+<aside class="inspector">
+<div class="group"><h2 id="model-name">Robot Expressive</h2><p id="model-status" role="status">Loading 3D scene…</p>
+<label class="field">Load a self-contained GLB<input type="file" id="model-file" accept=".glb"></label></div>
+<div class="group"><h2>Portrait to rigged GLB</h2><p>Use a transparent front view for a shallow 3D relief. The rear uses the same artwork.</p>
+<label class="range">Depth before import<input type="range" min=".05" max=".7" step=".01" value=".32" id="relief-depth"></label>
+<label class="field">Convert portrait<input type="file" id="portrait-file" accept="image/png,image/webp,image/jpeg"></label><p id="rig-type"></p>
+<a id="raw-glb" class="secondary" hidden download="portrait.glb">Download rigged GLB</a></div><details class="group"><summary>Cloud 3D reconstruction</summary>
+<p>Paid Meshy generation. The provider estimates unseen surfaces. Load the downloaded GLB above to inspect it.</p>
+<label class="field">Image<input type="file" id="mesh-file" accept="image/png,image/jpeg,image/webp"></label>
+<label class="field">Studio access token<input type="password" id="mesh-token" autocomplete="off"></label>
+<button class="secondary" id="mesh-generate">Start paid generation</button>
+<label class="field">Job ID<input id="mesh-id"></label><button class="secondary" id="mesh-check">Check job</button>
+<p id="mesh-status" role="status"></p><a class="primary" id="mesh-result" hidden target="_blank" rel="noopener">Download GLB</a></details>
+<div class="group"><h2>Animation</h2>
+<label class="field">Clip<select id="clips"></select></label>
+<button id="pause" class="secondary">Pause</button>
+<label class="range">Playback speed<input type="range" id="speed" min=".2" max="2" step=".05" value="1"></label>
+<label class="range">Lighting<input type="range" id="exposure" min=".2" max="2" step=".05" value="1"></label>
+<label class="toggle">Orbit<input id="orbit" type="checkbox"></label>
+<button class="primary" id="save-model" disabled>Export 3D viewer ZIP</button></div>
+<div class="group"><p>Drag to orbit and scroll to zoom. Animation clips come from the loaded model.</p><p>Sample by Tomás Laulhé, adapted by Don McCurdy · CC0</p></div>
+</aside></main></body></html>

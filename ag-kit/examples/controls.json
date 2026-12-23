@@ -1,0 +1,8 @@
+{
+  "follow":true, "eyesOnly":true, "rangeX":1.35, "rangeY":1.15, "sensitivity":1.25,
+  "gazeLeft":75, "gazeRight":75, "gazeUp":65, "gazeDown":65, "deadZone":3, "gazeDrift":0,
+  "response":1, "returnAfter":2, "blink":true, "lips":true, "interactive":true,
+  "tapLoop":false, "autoplay":false, "pinShoulders":true, "comfort":"calm",
+  "scene":"Twilight", "weather":"Off", "energy":0.8, "breath":0.5, "physics":0.8, "wind":0.25,
+  "disabledMoves":["Hop"], "skip":["Angry","Sad"]
+}

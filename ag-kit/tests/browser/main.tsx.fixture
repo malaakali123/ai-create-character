@@ -1,0 +1,18 @@
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import MeshView from './components/MeshView'
+import MeshAdmin from './components/MeshAdmin'
+import {unlockMeshVoice} from './components/mesh-runtime'
+const media=new Audio('/ts-mesh/voice.mp3')
+const root=createRoot(document.querySelector('#app'))
+const voice={kind:'audio',audio:media}
+window.media=media
+window.issues=[]
+const props={url:'/roselle.zip',voice,controls:{follow:false,disabledMoves:['Nod']},onActor:a=>window.actor=a,onIssue:e=>window.issues.push(e.message)}
+window.render=(patch={})=>{
+ Object.assign(props,patch)
+ root.render(<React.StrictMode><MeshView {...props}/></React.StrictMode>)
+}
+window.admin=()=>root.render(<MeshAdmin url="/roselle.zip" characterId="a" save={async(id,draft)=>window.saved=draft}/>)
+window.render()
+document.querySelector('#play').onclick=()=>{unlockMeshVoice();media.play()}

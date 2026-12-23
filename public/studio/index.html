@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141319">
+<title>Character Studio · Tsukinagi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js?v=create-fix-1"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Tsukinagi Character Studio"><span class="moon" aria-hidden="true"></span><b>Tsukinagi</b><span class="divider"></span><span>Character Studio</span></a>
+  <div class="mode"><button id="easy" aria-pressed="true">Easy</button><button id="pro" aria-pressed="false">Pro</button><a href="./mesh/petal.html">Meet Petal ↗</a><a href="./mesh/mirei.html">Meet Mirei ↗</a><a href="./mesh/showcase.html">Momo Live ↗</a><a href="./mesh/amber.html">Amber Live ↗</a><a href="./mesh/yuzu.html">Yuzu Live ↗</a><a href="./mesh/companion.html">Meet Roselle ↗</a><a href="./mesh/roselle.html">Roselle Live ↗</a><a href="./mesh/create.html">Mesh Creator ↗</a><a href="./mesh/">Mesh Live ↗</a><a href="./models.html">3D Lab ↗</a></div>
+  <div class="top-actions"><button id="publish" class="secondary">Publish</button><span id="save-status" class="save-status" role="status">Stored on this device</span><button class="primary" id="export">↓ <span>Export character</span></button></div>
+</header>
+<main class="workspace">
+  <aside class="library" aria-labelledby="library-title">
+    <div class="side-header"><h2 id="library-title">Characters</h2><button id="new-character" class="icon-button" aria-label="New character" title="New character">+</button></div>
+    <div id="character-list" class="character-list"></div>
+    <button id="new-character-full" class="new-button">+ New character</button>
+    <div class="files"><button id="duplicate">Duplicate</button><button id="versions">History</button><button id="import">Import</button><button id="backup">Project ↓</button></div>
+    <input type="file" accept=".json" hidden id="project-file"><div class="files"><button id="account">Account</button><button id="market">Marketplace</button></div><div class="library-bottom"><span class="local-dot"></span> Local workspace</div>
+  </aside>
+  <section class="stage" aria-label="Character preview">
+    <div class="stage-header"><div><h1 id="character-title">Koharu</h1><span id="character-type">Portrait avatar</span></div><span class="live"><i></i><span id="preview-status">Preview</span></span></div>
+    <div id="reactions" class="reactions"></div>
+    <div class="stage-body" id="stage-body">
+      <div id="avatar-stage" class="avatar-stage"><canvas id="avatar" role="img" aria-label="Animated character preview"></canvas><div id="guide-lines" class="guides" aria-hidden="true"></div>
+        <canvas id="skeleton" hidden></canvas><canvas id="lip-guide" hidden></canvas>
+        <div id="corners" hidden><button data-side="-1" aria-label="Left lip corner"></button><button data-side="1" aria-label="Right lip corner"></button></div>
+        <div id="anchors" class="anchors" hidden><button data-point="0" aria-label="Image left eye anchor"></button><button data-point="1" aria-label="Image right eye anchor"></button><button data-point="2" aria-label="Mouth anchor"></button></div>
+      </div>
+      <div class="camera"><button id="minus" title="Zoom out" aria-label="Zoom out">−</button><button id="reset-camera" title="Reset zoom and position">100%</button><button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="focus" title="Expand preview">⛶</button></div>
+      <div class="stage-help" id="stage-help">Move to look · Drag to pan · Scroll to zoom</div>
+    </div>
+    <div class="toolbar"><button class="tool-button" id="full-body">Full body</button><button id="test-blink" class="tool-button"><span aria-hidden="true">◉</span> Blink</button><button id="play-voice" class="tool-button" aria-pressed="false"><span id="voice-icon" aria-hidden="true">▶︎</span> <span id="voice-label">Play voice</span></button><button class="tool-button" id="choose-voice" type="button"><span aria-hidden="true">↥</span> Voice file</button><input id="voice-file" type="file" accept="audio/*" hidden><div class="meter" id="meter" aria-label="Voice level"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <audio id="audio" preload="metadata"></audio>
+  </section>
+  <aside class="inspector" aria-label="Character settings">
+    <div class="tabs" role="group" aria-label="Settings section"><button id="customize-tab" aria-pressed="true">Customize</button><button id="dress-tab" aria-pressed="false">Wardrobe</button><button id="eye-tab" aria-pressed="false">Eyes</button><button id="rig-tab" aria-pressed="false">Lips & rig</button></div>
+    <div id="customize-panel" class="inspector-content">
+      <div class="group"><h2>Personality & expression</h2>
+      <label class="field">Personality<select id="personality"><option>Friendly</option><option>Cheerful</option><option>Shy</option><option>Calm</option><option>Serious</option></select></label>
+      <label class="field">Resting expression<select id="expression"></select></label>
+      <label class="field">Voice sample<select id="voices"></select></label>
+      <label class="toggle">Touch reactions<input type="checkbox" id="interactive"></label>
+      <button class="secondary" id="smart">Auto-rig portrait</button></div>
+      <div class="group"><h2>Character</h2><label class="field">Name<input id="name" maxlength="48" autocomplete="off"></label>
+      <label class="field">Role<input id="role" maxlength="80" autocomplete="off" placeholder="e.g. Shrine archivist"></label></div>
+      <div class="group"><h2>Scene</h2>
+      <div class="scene"><button id="clear-bg" class="secondary">Transparent</button><input type="color" aria-label="Background color" id="bg-color"><button class="secondary" id="choose-bg">Image</button></div>
+      <input type="file" id="scene-file" accept="image/png,image/webp,image/jpeg" hidden>
+      <button class="text-button" id="isolate">Remove portrait background</button>
+      <button class="text-button" id="png">Download character PNG</button></div>
+      <div class="group pro-setting"><h2>Performance timeline</h2>
+      <label class="field">Action<select id="action"></select></label>
+      <label class="field">Duration in seconds<input id="seconds" value="1.5" type="number" min=".25" max="12" step=".25"></label>
+      <button class="secondary" id="add-frame">+ Add keyframe</button><div id="frames"></div>
+      <div class="scene"><button id="sequence" class="secondary">Play</button><button class="secondary" id="clear-seq">Clear</button><button class="secondary" id="presets">Library</button></div>
+      <label class="toggle">Loop on playback<input id="loopTimeline" type="checkbox"></label></div>
+      <div class="group pro-setting"><h2>Lighting & motion</h2><label class="range"><span>Exposure<output id="exposure-value"></output></span><input type="range" min="0.5" max="1.6" step=".05" id="exposure"></label><label class="range"><span>Side light<output id="sideLight-value"></output></span><input type="range" min="-0.5" max="0.5" step=".05" id="sideLight"></label><label class="range"><span>Expression strength<output id="expressionPower-value"></output></span><input type="range" min="0" max="1.2" step=".05" id="expressionPower"></label><label class="range"><span>Ear & fabric movement<output id="secondary-value"></output></span><input type="range" min="0" max="2" step=".05" id="secondary"></label></div><div class="group"><h2>Idle motion</h2><label class="range"><span>Hair sway<output id="hair-value"></output></span><input id="hair" type="range" min="0" max="2.5" step="0.05"></label>
+<label class="range"><span>Breeze speed<output id="wind-value"></output></span><input id="wind" type="range" min="0.25" max="2" step="0.05"></label>
+<label class="range"><span>Hair length<output id="hairLength-value"></output></span><input id="hairLength" type="range" min="2" max="12" step="0.1"></label>
+<label class="range"><span>Breathing<output id="breath-value"></output></span><input id="breath" type="range" min="0" max="2" step="0.05"></label>
+<label class="range"><span>Blink interval<output id="blinkInterval-value"></output></span><input id="blinkInterval" type="range" min="0.4" max="2" step="0.05"></label>
+</div><div class="group"><h2>Appearance</h2><label class="range"><span>Warmth <output id="warmth-value"></output></span><input id="warmth" type="range" min="-0.13" max="0.13" step="0.01"></label><label class="range"><span>Contrast <output id="contrast-value"></output></span><input id="contrast" type="range" min=".75" max="1.35" step=".01"></label><label class="range"><span>Framing <output id="framing-value"></output></span><input id="framing" type="range" min="850" max="1280" step="10"></label></div>
+    </div>
+    <div id="dress-panel" class="inspector-content" hidden>      <div class="group"><h2>Lookbook</h2><p>Switch the entire pose or fit a garment to your original character.</p><div id="dress-list"></div><div class="swatches" id="outfits">
+        <button data-outfit="original"><i class="ink"></i>Original</button>
+        <button data-outfit="rose"><i class="rose"></i>Rose</button>
+        <button data-outfit="jade"><i class="jade"></i>Jade</button>
+        <button data-outfit="custom" id="custom-outfit" hidden><i class="custom"></i><span id="outfit-label">Custom</span></button>
+      </div><label class="field">Upload type<select id="upload-kind"><option value="pose">Full look · new pose</option><option value="layer">Dress only · transparent PNG</option><option value="body">Body only · matching pose</option></select></label>
+<p id="upload-hint">Drop a front-facing dress cutout here. Transparent areas reveal the original clothing.</p>
+<button class="secondary" id="choose-outfit" type="button">+ Upload artwork</button><button id="try-on" class="secondary">AI wardrobe</button><input id="outfit-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
+<div class="group" id="pose-actions" hidden><h2>Pose calibration</h2><p>This look keeps its own face rig and camera framing.</p><div class="eye-grid"><button id="pose-eye">Adjust eyes</button><button id="pose-lip">Adjust lips</button></div></div>
+<div class="group" id="fit-panel" hidden><h2>Fit outfit</h2><p>Drag the outfit on the character or adjust these values.</p><label class="field">Outfit name<input id="dress-name" maxlength="32"></label><label class="toggle">Lock proportions<input type="checkbox" id="lock" checked></label><label class="range"><span>Width<output id="width-value"></output></span><input id="width" type="range" min="0.04" max="2" step="0.005"></label>
+<label class="range"><span>Height<output id="height-value"></output></span><input id="height" type="range" min="0.04" max="2" step="0.005"></label>
+<label class="range"><span>Horizontal position<output id="x-value"></output></span><input id="x" type="range" min="-0.3" max="1.3" step="0.005"></label>
+<label class="range"><span>Vertical position<output id="y-value"></output></span><input id="y" type="range" min="-0.3" max="1.3" step="0.005"></label>
+<label class="range"><span>Rotation<output id="angle-value"></output></span><input id="angle" type="range" min="-90" max="90" step="1"></label>
+<label class="range"><span>Opacity<output id="opacity-value"></output></span><input id="opacity" type="range" min="0.05" max="1" step="0.01"></label>
+<button id="reset-fit" class="secondary">Reset fit</button><button class="text-button" id="remove-dress">Remove outfit</button></div></div>
+    <div id="eye-panel" class="inspector-content" hidden>
+      <div class="lip-preview">
+        <header class="eye-head"><h2>Eye studio</h2><button id="eye-focus" class="text-button">Focus eyes</button></header>
+        <canvas id="eye-monitor" width="690" height="250"></canvas>
+        <div class="eye-grid" id="tests"></div>
+      </div>
+      <div class="group">
+        <div id="eye-side" class="eye-grid"><button>Both</button><button>Left</button><button>Right</button></div>
+        <label class="toggle">Show alignment guides<input type="checkbox" id="eye-guides" checked></label>
+        <p>Drag each dot to the pupil. Match the curves to the eyelids. Left and right follow the image.</p>
+        <button id="eye-scan" class="text-button">Find eyes automatically</button><div id="eye-fit"></div>
+        <div class="eye-grid" id="eye-actions"><button id="eye-copy">Copy across</button><button id="eye-reset">Reset tuning</button></div>
+      </div>
+      <div class="group" id="eye-motion"><h2>Motion & timing</h2></div>
+    </div>
+    <div id="rig-panel" class="inspector-content" hidden>
+      <div class="lip-preview"><h2>Live lip preview</h2><canvas id="lip-monitor" width="480" height="180"></canvas>
+<div id="shapes"></div><div class="scene"><button id="lip-play" class="secondary">Play voice</button><button class="secondary" id="focus-lips">Focus lips</button></div></div>
+<div class="group"><h2>Lip contour</h2><p>Put the center dot on the lip seam. Drag the turquoise ends to the corners. Use arrow keys for fine adjustments.</p>
+<label class="toggle">Show guides<input id="guide-toggle" type="checkbox" checked></label>
+<label class="toggle">Loop voice<input id="loop-voice" type="checkbox"></label><label class="range"><span>Lip width<output id="mouthScale-value"></output></span><input id="mouthScale" type="range" min=".2" max="2.1" step=".01"></label><label class="range"><span>Tilt correction<output id="lipAngle-value"></output></span><input id="lipAngle" type="range" min="-60" max="60" step="0.25"></label><label class="range"><span>Smile curve<output id="lipCurve-value"></output></span><input id="lipCurve" type="range" min="-0.6" max="0.6" step="0.005"></label><label class="range"><span>Asymmetry<output id="lipAsymmetry-value"></output></span><input id="lipAsymmetry" type="range" min="-1" max="1" step="0.01"></label><label class="range"><span>Opening height<output id="lipHeight-value"></output></span><input id="lipHeight" type="range" min="0.1" max="1.85" step="0.01"></label><label class="range"><span>Upper lip share<output id="upperLift-value"></output></span><input id="upperLift" type="range" min="0" max="0.85" step="0.01"></label><label class="range"><span>Corner taper<output id="lipShape-value"></output></span><input id="lipShape" type="range" min="0.35" max="2" step="0.01"></label><label class="range"><span>Jaw movement<output id="jaw-value"></output></span><input id="jaw" type="range" min="0" max="2" step="0.01"></label><label class="range"><span>Teeth visibility<output id="teeth-value"></output></span><input id="teeth" type="range" min="0" max="1" step="0.01"></label><button class="secondary" id="fit-mouth">Fit from detected face</button><button class="text-button" id="reset-lips">Reset lip tuning</button></div><div class="group"><h2>Face anchors</h2><p>Drag the three points onto the eyes and center of the lips.</p><button id="scan-body" class="secondary">Scan face & body</button><label class="toggle">Joint & mesh editor<input id="bones" type="checkbox"></label><button class="secondary" id="rig-model">Open rig in 3D Lab</button><button class="secondary" id="layers">Extract portrait layers</button><button id="auto-rig" class="secondary">Auto-place anchors</button><button id="reset-anchors" class="text-button">Reset anchors</button></div>
+      <div class="group"><h2>Rig tuning</h2><label class="range"><span>Eyelid width<output id="eyeScale-value"></output></span><input id="eyeScale" type="range" min=".55" max="1.6" step=".05"></label><label class="range"><span>Eye travel<output id="gazeScale-value"></output></span><input id="gazeScale" type="range" min=".55" max="1.6" step=".05"></label><label class="range"><span>Blink duration<output id="blinkSpeed-value"></output></span><input id="blinkSpeed" type="range" min=".55" max="1.6" step=".05"></label></div><div class="group"><h2>Live motion</h2><label class="toggle">Mouse follow<input id="follow" type="checkbox" role="switch"></label><label class="toggle">Auto blink<input id="blink" type="checkbox" role="switch"></label><label class="toggle">Lip movement<input id="lips" type="checkbox" role="switch"></label>
+      <label class="range"><span>Head movement <output id="motion-value"></output></span><input id="motion" type="range" min="0" max="1.7" step=".05"></label><label class="range"><span>Lip strength <output id="lipStrength-value"></output></span><input id="lipStrength" type="range" min=".15" max="1.8" step=".05"></label></div>
+    </div>
+  </aside>
+</main>
+<dialog id="create-dialog">
+  <form id="create-form">
+    <div class="dialog-header"><h2>New character</h2><button class="icon-button" id="close-dialog" type="button" aria-label="Close">×</button></div>
+    <label class="field">Name<input id="new-name" required maxlength="48" placeholder="Character name"></label>
+    <label class="field">Start from<select id="create-source"><option value="template">Portrait template</option><option value="upload">Upload portrait</option><option value="ai">Generate with AI</option></select></label>
+    <div id="template-source"><div id="template-list" class="templates" role="group" aria-label="Portrait template"></div></div>
+    <div id="upload-source" hidden><label class="field">Portrait image<input id="new-portrait" type="file" accept="image/png,image/jpeg,image/webp"></label><p>Use a front-facing portrait with both eyes visible. A 9:16 image works best.</p></div>
+    <div id="ai-source" hidden><label class="field">Number of variations<select id="variation-count"><option>1</option><option>2</option><option>3</option></select></label><div id="visual-brief" class="fields"></div><label class="field">Describe the character<textarea id="prompt" maxlength="600" rows="4" placeholder="A silver-haired shrine archivist with amber eyes and a slate-blue embroidered coat"></textarea></label><label class="field">Studio access token<input id="ai-token" type="password" autocomplete="off"></label><p>Live generation uses the optional server endpoint in the Studio source package.</p></div>
+    <p id="create-status" role="status"></p>
+    <button id="create-submit" class="primary" type="submit">Create character</button>
+  </form>
+</dialog>
+<dialog id="export-dialog"><div class="dialog-header"><h2>Export character</h2><button class="icon-button" id="close-export" type="button" aria-label="Close">×</button></div><p id="export-description"></p><div id="zip-settings">
+<label class="field">Maximum ZIP size<select id="zip-limit">
+<option value="4000000">Ultra · 4 MB · Full resolution</option><option value="2500000">Standard · 2.5 MB</option><option value="1500000">Mobile · 1.5 MB</option></select></label>
+<b>Include in download</b>
+<div id="zip-looks"></div><label><input type="checkbox" id="zip-bg">Background image</label>
+<label><input type="checkbox" id="zip-voice">Preview voice</label>
+<p>Live lip-sync works without the preview voice. Your saved artwork stays unchanged.</p>
+</div><div class="export-detail"><b id="zip-size"></b><progress id="zip-meter" aria-label="ZIP size"></progress></div><p id="export-status" role="status"></p><button id="download-zip" class="primary">↓ Download ZIP</button></dialog>
+<dialog id="utility"><div class="dialog-header"><h2 id="utility-title"></h2><button class="icon-button" id="dismiss" aria-label="Close panel">×</button></div><div id="utility-body"></div><p id="utility-message" role="status"></p></dialog>
+<div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>

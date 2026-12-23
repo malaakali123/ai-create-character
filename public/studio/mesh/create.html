@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Mesh Creator · Tsukinagi</title>
+<link rel="stylesheet" href="create.css?v=silk4"><script type="module" src="create.js?v=silk4"></script>
+<header><a href="./">☾　Tsukinagi</a><strong>Mesh Creator</strong><button id="undo" disabled>↶ Undo</button><button id="redo" disabled>↷ Redo</button><a href="../">Classic Studio</a><button id="upload">＋ New character</button><input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp"><button class="primary" id="finish" disabled>Open in Mesh Live</button></header>
+<div class="scanbar"><label>Portrait fitting <select id="detection"><option value="gift">Stella · two gifts</option><option value="smart" selected>Smart fit</option><option value="sunlit">Sunlit Mini</option><option value="fresh">Fresh scan</option><option value="lite">Lightweight</option></select></label>
+<span id="scanNote">Uses saved fits first. New anime faces are measured locally.</span><a href="petal.html">Petal · blink demo ↗</a><a href="autofit.html">View motion tests</a></div>
+<div id="status"  role="status">Choose a portrait or explore an example. Fitting runs locally in your browser.</div>
+<main>
+<section><h2>01　Source & anchors <button id="irisEdit" disabled>Edit irises</button><button id="focus">Face zoom</button></h2>
+<div id="art"><div id="hint" hidden role="status"></div><canvas id="source"></canvas><svg id="pins"></svg><div id="drop"><div class="dropmark">＋</div><h1>Bring a portrait to life</h1><p>Drop a PNG, JPG or WebP with open eyes<br>and relaxed lips. Up to 25 MB.</p><button class="primary" id="choose">Choose portrait</button><p>Or try a fitted character</p>
+<div class="thumbs"><a href="?example=stella"><img src="../assets/stella.png" alt="">Stella</a><a href="?example=roselle"><img src="../assets/roselle.png" alt="">Roselle</a><button id="leo"><img src="../assets/leo.png" alt="">Leo</button><a href="?example=momo"><img src="../assets/momo.png" alt="">Momo</a><a href="?example=amber"><img src="../assets/amber.png" alt="">Amber</a><a href="?example=yuzu"><img src="../assets/yuzu.png" alt="">Yuzu</a><a href="?example=tea"><img src="../assets/tea.png" alt="">Tea</a></div></div></div>
+<div id="irisTools" hidden>
+ <div class="eyeLine">
+  <div role="group" aria-label="Eye on screen"><button id="pickLeft">Left eye</button><button id="pickRight">Right eye</button></div>
+  <button id="detectBoth" title="Scan both iris centers and sizes again">Detect both</button>
+  <button id="detectOne">Detect this eye</button>
+ </div>
+ <div class="eyeLine">
+  <div role="group" aria-label="Edit region"><button id="edgeMode">Iris edge</button><button id="lidMode">Lid opening</button></div>
+  <label id="irisSizing">Size <input type="range" min=".12" max=".72" step=".001" id="irisSize" aria-label="Iris size"></label>
+  <button id="roundIris" title="Restore a circular edge without moving the center">Round</button>
+ </div>
+ <div id="irisHelp" aria-live="polite"></div>
+</div>
+<footer id="parts"><button class="active">Anchors</button><button>Left eye</button><button>Right eye</button><button>Lips</button></footer>
+</section>
+<section><h2>02　Live preview <small id="phase" aria-live="polite"></small> <button id="closeup">Face zoom</button></h2>
+<div id="stage"><div id="eyeNotice" hidden role="status"><strong id="eyeMessage"></strong><span>Preview paused. Repair the eyelid points to resume.</span><button type="button" id="repairEyes">Fix eye overlap</button></div><canvas id="actor"></canvas><canvas id="fitView" hidden style="pointer-events:none"></canvas><div id="empty"><div class="sample"><span>FEATURED PORTRAIT</span><h1>Mirei</h1><a href="mirei.html">Live demo ↗</a>　<a href="?example=mirei">Edit rig ↗</a></div></div></div>
+<div id="irisTest" hidden><span>Test gaze</span><button>Left</button><button>Up</button><button>Center</button><button>Down</button><button>Right</button><button>Mouse</button></div>
+<div id="scrub"><button id="auto" class="active">Auto</button><label>Eyes open <output id="percent">100%</output><input type="range" min="0" max="100" step="25" value="100" id="openness"></label></div><footer id="test"><button>Blink</button><button>Talk</button><button>Smile</button><button>Shy</button><button>Wink</button><button>Idle</button></footer></section>
+<aside><h2>03　Refine</h2>
+<div id="assist">
+<button id="align" disabled>◎　3-point fit</button>
+<button id="compare" disabled>Compare</button>
+<button id="usePins" hidden>Use my current anchors</button>
+<button id="applyMini" hidden>Fit Sunlit Mini · square portrait</button>
+<button id="rescan" disabled title="Place three points to guide the scan, or use the current eye anchors">↻ Scan around anchors</button>
+</div><div id="matteControls" hidden>
+<label><input id="cut" type="checkbox"> Remove background</label>
+<small id="cutState"></small>
+<button id="fixMatte">Restore ears or hair</button>
+</div><details id="finishBox" hidden><summary>Eye blending &amp; repair</summary>
+<div class="silkRow"><button id="fl">Left eye</button><button id="fr">Right eye</button><button id="fCopy">Copy settings</button></div>
+<canvas id="repairView" width="560" height="320" aria-label="Magnified eyelid and repair brush"></canvas>
+<div class="silkRow"><button id="fClosed">Closed</button><button id="fHalf">Half</button><button id="fBlink">Blink</button><button id="fGaze">Iris ↗</button></div>
+<div class="silkRow"><button id="panEye" aria-pressed="false">Pan</button><button id="homeEye">Fit view</button><label><input id="showMask" type="checkbox"> Mask</label></div>
+<label>Eye zoom<input id="eyeZoom" type="range" min="1" max="4" step=".1" value="1"></label>
+<label>Original overlay<input id="eyeOverlay" type="range" value="0"></label>
+<div id="finishSliders"></div>
+<div class="silkRow"><label><input id="useTint" type="checkbox"> Skin tint</label><input id="lidTint" type="color" aria-label="Skin tint"><button id="fSample">Pick skin</button></div>
+<label><input id="fGuide" type="checkbox"> Show original for brush</label>
+<div class="silkRow"><button id="fCover">Cover lash</button><button id="fProtect">Restore hair</button><button id="fClear">Clear</button></div>
+<label>Brush size <input id="brushSize" type="range" min="1" max="18" value="6"></label>
+<label>Brush opacity<input id="opacity" type="range" min="1" value="100"></label>
+<label>Brush hardness<input id="hardness" type="range" value="45"></label>
+<small id="fNote">Paint over stray lashes. Double-click a slider to reset it. Restore hair brings back original pixels.</small>
+<div class="silkRow"><button id="fLoad">Import closed eyes</button><button id="fLocal" hidden>Local lids</button></div>
+<input hidden type="file" accept="image/png,image/webp,image/jpeg" id="fFile">
+<small>Use a matching closed-eye image with the same pose and crop. Only the lid regions are used.</small>
+<div class="silkRow"><button id="fReset">Reset this eye</button><button id="fAI">AI closed eyes ↗</button></div></details>
+<div id="workflow"><button class="active">Quick Auto</button><button>Pro</button><button>AI Art</button></div>
+<div id="advanced" hidden><label>Eye profile<select id="profile"><option value="">Adjust both eyes…</option><option value="narrow">Narrow</option><option value="soft">Almond</option><option value="round">Round</option><option value="wide">Chibi</option></select></label>
+<p id="guide">Choose an eye below the source. Trace the inner edge of the lashes and lower lid. Drag both corners to match the full eye opening.</p>
+<label><input type="checkbox" id="irisGuide"> Show iris guide</label><button id="trace">Fit upper lashes</button>  <button id="restore">Reset curve</button>
+<details><summary>Reference presets</summary><p>Use only for the matching illustration, with the same crop.</p><button id="fox">Fox maid · basket</button> <button id="mini">Mini Koharu</button> <button id="amberOriginal">Amber · original square PNG</button></details>
+</div>
+<div id="premium" hidden><input id="token" type="password" placeholder="Studio access token" autocomplete="off"><details open><summary>New portrait or outfit</summary>
+<p>Requires a configured deployment. Generate sends your brief to the image provider. Outfit edits also send this portrait and your outfit reference. Charges may apply.</p>
+<textarea id="brief" placeholder="Describe an adult character or a new outfit…" maxlength="900"></textarea>
+<label>Optional outfit reference<input type="file" id="outfit" accept="image/png,image/webp,image/jpeg"></label>
+<label><input type="checkbox" id="newPose"> New pose with outfit</label>
+<button id="paint">Generate portrait</button><p id="paintStatus" role="status"></p>
+<div id="resultArt" hidden><img id="painting" alt="Proposed portrait"><button id="useArt">Start new rig</button> <a id="getArt" download="portrait.webp">Save WebP ↓</a></div></details>
+<p>Optional. Generate closed eyes or an open A mouth from a face crop. Only Generate sends the crop and mask to your configured OpenAI service. Usage may cost money.</p>
+
+<select id="region"><option value="eyes">Closed eyes</option><option value="mouth">Open mouth</option></select>
+<button id="generate">Generate</button><button id="removeArt">Use local</button>
+<p id="aiStatus" role="status"></p><div id="pair" hidden><img id="before" alt="Source"><img id="after" alt="Candidate"></div>
+<button hidden id="accept">Use candidate</button></div>
+<label id="smileChoice" hidden><input type="checkbox" id="relax"> Relax open mouth for speech</label>
+<div id="checks" aria-live="polite"></div>
+<div id="direction">
+<label>Personality<select id="style"><option>Friendly</option><option>Calm</option><option>Shy</option><option>Playful</option><option>Serious</option><option>Energetic</option></select></label>
+<label>Motion<select id="comfort"><option value="calm">Natural</option><option value="reduced">Subtle</option><option value="expressive">Expressive</option><option value="custom">Custom</option><option value="still">Face only</option></select></label></div>
+<div id="ship"><button id="rehearse" disabled>▷　Rehearse in chatbot</button>
+<button disabled id="review">Test motion</button> <button disabled class="primary" id="compact">Chatbot ZIP ↓</button>
+<label><input id="roomFile" type="checkbox" checked> Include background</label><div id="backdrop"></div><small id="bgNote" hidden>Use Remove background first, or upload a transparent portrait.</small>
+<a style="display:block;margin:8px 0;font-size:12px" href="/ts-mesh/admin.html" target="_blank" rel="noopener">Test character controls ↗</a><small id="report" aria-live="polite">Checks run on the finished rig before download.</small></div>
+<label>Character name<input id="title" maxlength="55" placeholder="Character name"></label>
+
+<p id="note">Drag the colored handles to align the eyes, center of the lips and shoulders. Preview updates after each change.</p>
+<div id="tune"></div>
+<label id="motionAmount" hidden>Motion intensity<input id="motionGain" type="range" min="0" max="120" value="65"></label>
+<button id="reset">Reset anchors</button> <button id="save" disabled>Save draft</button>
+<div class="projectTools"><button id="backup" disabled>Export project</button><button id="restore">Import project</button><input id="backupFile" type="file" accept=".tsproj" hidden></div>
+<small>Editable backups include the original artwork. Use Chatbot ZIP for the player.</small>
+<hr><h2>My characters</h2><input type="search" id="filter" aria-label="Find a saved character" placeholder="Search local drafts"><label><input type="checkbox" id="autoSave" checked> Autosave on this device</label><div id="library"></div>
+<p>Drafts are saved in this browser. Open Mesh Live to tune motion, test voice and export a chatbot ZIP.</p>
+</aside></main><dialog id="beforeFit"><button id="dismiss">Close ×</button><h2>Original &amp; resting blink</h2><p>Check for visible iris edges, broken lashes and shifts in skin tone.</p><canvas id="comparison"></canvas></dialog>
+<dialog id="booth"><button id="exitBooth">Close ×</button><h2>Chatbot rehearsal</h2><p>Running your exported ZIP in the shared player. Voice stays on this device.</p>
+<div id="screen"></div><div id="lineup"></div>
+<div class="audition"><select id="language"><option value="ja">日本語</option><option value="ko">한국어</option><option value="en">English</option></select><input id="line" aria-label="Character reply" maxlength="600"><button id="perform" class="primary">React</button></div>
+<div class="audition"><button id="listen">Play voice</button><button id="attach">Choose audio</button><input type="file" id="sound" accept="audio/*" hidden><button id="stopVoice">Stop</button><small id="now" role="status"></small></div></dialog><dialog id="matte">
+<button id="matteCancel">Cancel</button><h2>Refine cutout</h2>
+<p>Paint over missing details to restore them. The faint original is only a guide.</p>
+<div class="maskRow"><button id="keep">Restore</button><button id="erase">Erase</button><label>Brush <input id="brush" type="range" value="5" min=".5" max="18" step=".5"></label><label><input id="ghost" type="checkbox"> Show original</label></div>
+<canvas id="matteView"></canvas>
+<div class="maskRow"><button id="strokeUndo">Undo stroke</button><button id="strokeReset">Reset mask</button><button id="matteApply" class="primary">Apply cutout</button></div>
+</dialog></html>

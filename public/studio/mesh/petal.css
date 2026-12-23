@@ -1,0 +1,32 @@
+@import url('./mirei.css');
+:root{--gold:#ffdfa7;--sea:#ffd09e;--line:#f6d2c833}
+#world{background:#231824 url(room.webp) center/cover}
+#deck{background:linear-gradient(140deg,#2c1f2eeb,#191521f7);scrollbar-color:#b38c7780 transparent;top:54.5%}
+#reactions{margin:14px 0 0}
+#reactions button{padding:9px 0;gap:4px}
+#reactions button svg{width:23px;height:23px}
+#reactions button[aria-pressed=true],.inspect button[aria-pressed=true]{background:#ffb55721;border-color:#ddb69e99;color:var(--gold)}
+.tools{margin-top:14px;padding:12px 0}
+#voice{background:linear-gradient(110deg,#ffdfac,#f6b99c);color:#331d22;padding:12px 15px}
+#zoom,#draft{color:var(--gold);font-size:13px}
+.inspect{margin:14px 0 8px}
+.inspect button,.upload{font-size:13px;text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:12px;background:#ffe7dc08;flex:1}
+.inspect button:hover,.upload:hover{background:#ffd2c31c}
+.slider{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+#lids{min-width:0;flex:1;accent-color:var(--gold);cursor:pointer}
+#value{font-size:12px;font-variant-numeric:tabular-nums;width:46px;text-align:right}
+.upload{display:block;color:var(--gold);margin-top:13px}
+#portrait{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#sourceNote{font-size:11px;color:#d7c2bf;line-height:1.4;margin-top:8px}
+#draft{margin-top:8px}
+#world.close #caption{display:none}
+#world.close .sky{background:none}
+@media(min-width:991px) and (min-aspect-ratio:6/5) and (min-height:581px){
+ #caption{left:3.6vw;bottom:6vh}
+ h1{font-size:clamp(60px,6vw,120px)}
+ #deck{padding:18px;right:2.7vw}
+}
+@media(max-width:990px),(max-aspect-ratio:6/5),(max-height:580px){
+ #deck{top:auto;background:#211a29}
+ #world{height:min(68svh,114vw)}
+}

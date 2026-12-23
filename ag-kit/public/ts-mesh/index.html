@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesh Live · Tsukinagi</title><link rel="icon" href="data:,"><link rel="stylesheet" href="live.css"><script type="module" src="start.js"></script></head>
+<body><header><a id="back" href="../">☾　Tsukinagi</a><b>Mesh Live</b><span class="spacer"></span><a id="creator" href="create.html" style="font:600 13px system-ui;color:#dcc3ff">＋ Create</a><button id="import">Open .mavatar</button><input id="file" hidden type="file" accept=".mavatar"><button class="primary" id="export">Export character ↓</button></header>
+<main>
+<section id="stage">
+<div id="room"></div><div id="weather"></div><canvas id="actor"></canvas><svg id="guide" hidden></svg>
+<div id="thought" role="status" aria-label="Thinking" hidden><i></i><i></i><i></i></div>
+<div class="badge"><i></i><strong id="name">Koharu</strong><span id="state">Building mesh…</span></div>
+<div class="lens"><button id="out" aria-label="Zoom out">−</button><button id="fit">100%</button><button id="in" aria-label="Zoom in">+</button></div>
+<div id="notice" role="status" hidden></div>
+<div class="dock"><button id="loop">▷　All moves</button><button id="blink">Blink</button><button id="follow" aria-pressed="true">Follow</button><button id="guideBtn">Rig</button></div>
+</section>
+<aside><nav><button data-page="perform" aria-pressed="true">Perform</button><button data-page="tune">Tune</button><button data-page="scene">Scene</button></nav>
+<article id="perform">
+<a style="color:#ddc1ff;font-size:14px" id="extra" href="compare.html">Compare classic &amp; mesh ↗</a><button id="makeFilm" hidden style="width:100%;margin-top:15px" class="primary">↓ Export MP4</button><h2>Expression</h2><div id="moods" class="grid"></div>
+<h2>Gesture</h2><div id="gestures" class="grid"></div>
+<details><summary>Choose moves for the loop</summary><div id="playlist" class="grid"></div></details>
+<h2>Voice &amp; response</h2><a style="color:#e1caff;display:inline-block;margin-bottom:12px" href="chat-demo.html">Test chatbot panel ↗</a>
+<textarea aria-label="Assistant reply" id="text" rows="2">Hahaha, that's so funny! 😂</textarea>
+<div class="row"><button id="reply">React to text</button><button class="primary" id="play">▶ Voice sample</button></div>
+<audio id="audio" preload="none" src="./voice.mp3"></audio>
+<div class="row"><button id="voice">Open audio</button><button id="mic">Microphone</button></div>
+<input type="file" accept="audio/*" hidden id="sound">
+<p>Text selects a mood. Use audio for lip-sync. The microphone is optional and runs locally.</p>
+</article>
+<article id="tune" hidden><h2>Motion comfort</h2><label>Movement<select id="comfort"><option value="calm">Calm</option><option value="reduced">Reduced motion</option><option value="still">Face only</option></select></label>
+<label><input type="checkbox" id="eyesOnly" checked> Eyes only on follow</label><label><input type="checkbox" id="pinShoulders"> Shoulder lock</label><div id="stability"></div>
+<h2>Personality</h2><select id="personality"><option>Friendly</option><option>Shy</option><option>Energetic</option><option>Calm</option><option>Serious</option><option>Playful</option></select>
+<label><input type="checkbox" id="dots"> Thinking indicator</label><label><input type="checkbox" id="accents"> Expression effects</label><div id="motion"></div><h2>Pose test</h2><div id="pose"></div>
+<div id="vowels" class="grid"></div><button id="clear">Release pose</button>
+<h2>Motion zones</h2><p>Turn on Rig and drag a colored point to move its area of influence. Adjust strength below.</p><div id="zones"></div>
+<button id="keep">Save tuning</button> <button id="reset">Reset tuning</button></article>
+<article id="scene" hidden><h2>Environment</h2><div class="grid" id="scenes"></div><h2>Atmosphere</h2><div class="grid" id="effects"></div><div id="lighting"></div>
+<h2>Sound</h2><button id="music">Play ambient music</button><h2>Character files</h2><button id="save">Save rig only</button><p>Export ZIP to keep motion settings. Open another rigged .mavatar to switch characters. For a new PNG, start in Character Studio.</p>
+</article>
+</aside></main>
+<dialog><form method="dialog"><button class="close">×</button></form><h1>Export character</h1><p>Choose a package for your website. The artwork stays at the resolution shown in the studio.</p>
+<select aria-label="Export format" id="format"><option value="data">Chatbot ZIP · shared player</option><option value="full">Standalone · Vercel</option></select>
+<p id="hint"></p><a style="color:#cbaafb;font-size:13px" href="./demo.html" target="_blank" rel="noopener">Test a chatbot ZIP ↗</a>
+<div class="choices"><label><input id="bg" type="checkbox" checked> Room artwork</label>
+<label><input id="track" type="checkbox" checked> Full-page follow</label>
+<label><input id="autoMoves" type="checkbox"> All moves autoplay</label>
+<label><input id="tap" type="checkbox"> Tap to play / stop</label>
+<label><input id="blinkOpt" type="checkbox" checked> Auto blink</label>
+<label><input id="lipsOpt" type="checkbox" checked> Voice lip-sync</label>
+<label><input id="hairOpt" type="checkbox" checked> Hair physics</label>
+<label id="sampleLabel"><input id="sample" type="checkbox" checked> Sample voice</label></div>
+<select id="size"><option value="4000000">Compact · 4 MB limit</option><option value="0">HD · no size cap</option></select>
+<p id="result"></p><button class="primary" id="download">Download ZIP</button></dialog>
+</body></html>

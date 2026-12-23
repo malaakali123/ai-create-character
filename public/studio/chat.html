@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tsukinagi · Interaction test</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+<style>
+main{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100svh - 65px)}
+.chat{align-self:center;max-width:540px;margin:auto;padding:30px;display:grid;gap:18px}
+h1{font:36px Georgia,serif}.chat p{color:#c9bfda;line-height:1.6}
+iframe{border:0;width:100%;height:calc(100dvh - 65px);background:radial-gradient(#815c76,#271d38)}
+#reaction{color:#d1baff}textarea{font-size:16px}
+@media(max-width:720px){main{display:flex;flex-direction:column-reverse}iframe{height:52dvh}.chat{padding:20px}}
+</style></head>
+<body>
+<header class="top"><a href="./" class="brand"><span class="moon"></span><b>Tsukinagi</b></a><a class="secondary" href="./">← Studio</a></header>
+<main><section class="chat">
+<h1>Test a chat reply</h1><p>Type to trigger a listening reaction. Preview a reply to test an expression with the character’s saved voice sample.</p>
+<label class="field">Reply text<textarea id="text" rows="3">I’m so happy to see you! 😊</textarea></label>
+<label class="field">Expression<select id="expression"><option value="">Estimate from text</option></select></label>
+<button class="primary" id="play" disabled>Preview reply</button>
+<span id="reaction" role="status">Loading character…</span><audio preload="metadata"></audio>
+</section><iframe title="Live chat avatar"></iframe></main>
+<script type="module">
+import {connectChat,replyExpression} from './audio-bridge.js'
+import {expressions} from './performance.js'
+import {loadPublished} from './projects.js'
+const frame=document.querySelector('iframe')
+const text=document.querySelector('#text')
+const select=document.querySelector('select')
+const audio=document.querySelector('audio')
+const status=document.querySelector('#reaction')
+const play=document.querySelector('#play')
+for(const name of Object.keys(expressions)) select.add(new Option(name,name))
+const avatar=connectChat(frame,text)
+const query=new URLSearchParams(location.search)
+try {
+  const data=await loadPublished(query)
+  audio.src=data.voice
+  frame.addEventListener('load',()=>{
+    play.disabled=false
+    status.textContent='Ready'
+  },{once:true})
+  frame.src='./player.html?'+query.toString()
+  play.onclick=async()=>{
+    const emotion=select.value||replyExpression(text.value)
+    status.textContent=emotion
+    avatar.reply({text:text.value,emotion})
+    audio.currentTime=0
+    try {await Promise.all([avatar.attachAudio(audio),audio.play()])}
+    catch(error) {status.textContent=error.message}
+  }
+} catch(error){status.textContent=error.message}
+</script></body></html>

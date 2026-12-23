@@ -1,0 +1,13 @@
+MediaPipe Tasks Vision v0.10.21
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.21
+https://github.com/google-ai-edge/mediapipe
+
+MediaPipe Face Landmarker float16 v1
+https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+
+MediaPipe Selfie Multiclass Image Segmenter
+https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite
+
+MediaPipe Pose Landmarker Lite float16 v1
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task
